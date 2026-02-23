@@ -1,7 +1,8 @@
-import httpx
 import base64
-from typing import Optional
+
+import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
+
 from app.config import settings
 
 
@@ -18,7 +19,7 @@ class ImageClient:
     )
     async def generate_image(
         self, prompt: str, width: int = 1920, height: int = 1080
-    ) -> Optional[bytes]:
+    ) -> bytes | None:
         payload = {
             "prompt": prompt,
             "width": width,

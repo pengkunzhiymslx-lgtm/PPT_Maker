@@ -1,9 +1,9 @@
 import json
-from app.services.llm_client import llm_client
-from app.models.slide_spec import SlideContent, LayoutSpec, TextBox, Shape, SlideType
-from app.models.requests import ThemeConfig, ThemeStyle
-from app.templates.background_prompts import generate_background_prompt
 
+from app.models.requests import ThemeConfig
+from app.models.slide_spec import LayoutSpec, Shape, SlideContent, TextBox
+from app.services.llm_client import llm_client
+from app.templates.background_prompts import generate_background_prompt
 
 LAYOUT_SYSTEM_PROMPT = """You are an expert presentation layout designer. Design the visual layout for each slide.
 

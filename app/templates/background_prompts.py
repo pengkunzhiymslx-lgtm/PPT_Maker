@@ -1,6 +1,5 @@
 from app.models.requests import ThemeStyle
 
-
 BACKGROUND_TEMPLATES = {
     ThemeStyle.CORPORATE: {
         "title": "Clean professional gradient from {primary_color} to {secondary_color}, minimalist corporate design, subtle geometric patterns, high quality, no text",

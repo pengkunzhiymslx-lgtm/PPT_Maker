@@ -1,14 +1,13 @@
 import io
-from typing import Optional
-from pptx import Presentation
-from pptx.util import Inches, Pt
-from pptx.dml.color import RgbColor
-from pptx.enum.text import PP_ALIGN
-from pptx.enum.shapes import MSO_SHAPE
-import httpx
 
-from app.models.slide_spec import LayoutSpec, TextBox, Shape
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN
+from pptx.util import Inches, Pt
+
 from app.models.requests import ThemeConfig
+from app.models.slide_spec import LayoutSpec, Shape, TextBox
 
 
 class PPTXBuilder:
@@ -20,7 +19,7 @@ class PPTXBuilder:
         self,
         layouts: list[LayoutSpec],
         theme: ThemeConfig,
-        background_images: Optional[dict[int, bytes]] = None,
+        background_images: dict[int, bytes] | None = None,
     ) -> bytes:
         prs = Presentation()
         prs.slide_width = self.slide_width
@@ -136,9 +135,9 @@ class PPTXBuilder:
         else:
             p.alignment = PP_ALIGN.LEFT
 
-    def _hex_to_rgb(self, hex_color: str) -> RgbColor:
+    def _hex_to_rgb(self, hex_color: str) -> RGBColor:
         hex_color = hex_color.lstrip("#")
-        return RgbColor(
+        return RGBColor(
             int(hex_color[0:2], 16), int(hex_color[2:4], 16), int(hex_color[4:6], 16)
         )
 

@@ -1,9 +1,10 @@
 import hashlib
 import logging
 from pathlib import Path
-from typing import Optional, Union
+
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
+
 from app.config import settings
 
 logger = logging.getLogger(__name__)
@@ -25,8 +26,8 @@ class FileClient:
 
     async def upload(
         self,
-        file_path: Union[str, Path],
-        custom_filename: Optional[str] = None,
+        file_path: str | Path,
+        custom_filename: str | None = None,
     ) -> str:
         """
         Upload a PPTX file from file path

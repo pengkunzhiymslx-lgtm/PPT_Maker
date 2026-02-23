@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field
-from typing import Optional
 from enum import Enum
+
+from pydantic import BaseModel, Field
 
 
 class SlideType(str, Enum):
@@ -28,8 +28,8 @@ class Shape(BaseModel):
     y: float
     width: float
     height: float
-    fill_color: Optional[str] = None
-    line_color: Optional[str] = None
+    fill_color: str | None = None
+    line_color: str | None = None
     opacity: float = Field(default=1.0, ge=0.0, le=1.0)
 
 
@@ -37,18 +37,18 @@ class SlideContent(BaseModel):
     slide_number: int
     slide_type: SlideType
     title: str
-    subtitle: Optional[str] = None
-    bullets: Optional[list[str]] = None
-    left_column: Optional[list[str]] = None
-    right_column: Optional[list[str]] = None
-    image_url: Optional[str] = None
-    speaker_notes: Optional[str] = None
+    subtitle: str | None = None
+    bullets: list[str] | None = None
+    left_column: list[str] | None = None
+    right_column: list[str] | None = None
+    image_url: str | None = None
+    speaker_notes: str | None = None
 
 
 class LayoutSpec(BaseModel):
     slide_number: int
     background_prompt: str
-    background_image_url: Optional[str] = None
+    background_image_url: str | None = None
     background_fallback_color: str = "#FFFFFF"
     text_boxes: list[TextBox]
     shapes: list[Shape] = Field(default_factory=list)

@@ -1,6 +1,6 @@
-from pydantic import BaseModel, Field
-from typing import Optional
 from enum import Enum
+
+from pydantic import BaseModel, Field
 
 
 class SlideType(str, Enum):
@@ -35,7 +35,7 @@ class ThemeConfig(BaseModel):
 class GenerateRequest(BaseModel):
     topic: str = Field(..., description="Main topic/title for the presentation")
     markdown_content: str = Field(..., description="Markdown formatted content")
-    images: Optional[list[str]] = Field(
+    images: list[str] | None = Field(
         default=None, description="List of image URLs to include"
     )
     slide_count: int = Field(

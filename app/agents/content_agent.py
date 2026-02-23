@@ -1,8 +1,7 @@
 import json
-from typing import Optional
-from app.services.llm_client import llm_client
-from app.models.slide_spec import SlideContent, SlideType
 
+from app.models.slide_spec import SlideContent, SlideType
+from app.services.llm_client import llm_client
 
 CONTENT_SYSTEM_PROMPT = """You are an expert presentation content designer. Your task is to transform markdown content into structured slide content.
 
@@ -50,7 +49,7 @@ class ContentAgent:
         topic: str,
         markdown_content: str,
         slide_count: int,
-        images: Optional[list[str]] = None,
+        images: list[str] | None = None,
         language: str = "en",
     ) -> list[SlideContent]:
         user_prompt = self._build_user_prompt(
@@ -71,7 +70,7 @@ class ContentAgent:
         topic: str,
         markdown_content: str,
         slide_count: int,
-        images: Optional[list[str]],
+        images: list[str] | None,
         language: str,
     ) -> str:
         prompt_parts = [

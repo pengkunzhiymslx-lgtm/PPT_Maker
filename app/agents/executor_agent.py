@@ -1,14 +1,13 @@
 import asyncio
-import time
-from typing import Optional
 import logging
+import time
 
-from app.models.requests import GenerateRequest, GenerateResponse, SlideSummary
-from app.models.slide_spec import SlideContent, LayoutSpec
 from app.agents.content_agent import content_agent
 from app.agents.layout_agent import layout_agent
-from app.services.image_client import image_client
+from app.models.requests import GenerateRequest, GenerateResponse, SlideSummary
+from app.models.slide_spec import LayoutSpec
 from app.services.file_client import file_client
+from app.services.image_client import image_client
 from app.services.pptx_builder import pptx_builder
 
 logger = logging.getLogger(__name__)
@@ -98,7 +97,7 @@ class ExecutorAgent:
 
     async def _generate_single_background(
         self, slide_number: int, prompt: str
-    ) -> Optional[tuple[int, bytes]]:
+    ) -> tuple[int, bytes] | None:
         try:
             image_bytes = await self.image_client.generate_image(prompt)
             return (slide_number, image_bytes)
